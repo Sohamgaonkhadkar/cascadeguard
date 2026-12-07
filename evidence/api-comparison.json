@@ -1,0 +1,59 @@
+{
+  "left": {
+    "run_id": "14dc9a0c-399e-4bbc-ab82-5cffbcade1a5",
+    "scenario": "unsafe",
+    "queue_backend": "local",
+    "status": "FAIL",
+    "started_at": "2026-12-06T18:40:11.218130Z",
+    "finished_at": "2026-12-06T18:40:18.360839Z",
+    "attempt_count": 2,
+    "effect_count": 2,
+    "recovery_ms": 4043
+  },
+  "right": {
+    "run_id": "4c1c6f52-e132-4a85-a38c-f8c8ac8a3f33",
+    "scenario": "protected",
+    "queue_backend": "local",
+    "status": "PASS",
+    "started_at": "2026-12-06T18:40:25.484854Z",
+    "finished_at": "2026-12-06T18:40:32.710266Z",
+    "attempt_count": 2,
+    "effect_count": 1,
+    "recovery_ms": 4020
+  },
+  "left_verdict": {
+    "run_id": "14dc9a0c-399e-4bbc-ab82-5cffbcade1a5",
+    "status": "FAIL",
+    "reason_code": "duplicate_effect",
+    "reason": "More than one durable ledger row matched the operation.",
+    "expected": {
+      "operation_id": "95928954-23b6-45e5-bbc6-b61c499e1cbc",
+      "customer_id": "customer-500",
+      "currency": "INR",
+      "amount_minor": 50000
+    },
+    "observed_amounts_minor": {
+      "INR": 100000
+    },
+    "effect_count": 2
+  },
+  "right_verdict": {
+    "run_id": "4c1c6f52-e132-4a85-a38c-f8c8ac8a3f33",
+    "status": "PASS",
+    "reason_code": "expected_effect",
+    "reason": "The verified crash and redelivery left one matching ledger row.",
+    "expected": {
+      "operation_id": "e403727e-6bc5-4377-81f6-447224bee44f",
+      "customer_id": "customer-500",
+      "currency": "INR",
+      "amount_minor": 50000
+    },
+    "observed_amounts_minor": {
+      "INR": 50000
+    },
+    "effect_count": 1
+  },
+  "observed_delta_minor": {
+    "INR": -50000
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "evidence_kind": "local_replay",
+  "replay_id": "8385bafb-2b98-40ad-a8a8-8d29cc7e6c93",
+  "source_run_id": "4c1c6f52-e132-4a85-a38c-f8c8ac8a3f33",
+  "source_effect_id": 14,
+  "worker": "protected",
+  "finished_at": "2026-12-06T19:20:09.885149Z",
+  "status": "PASS",
+  "reason": "The worker acknowledged the replay and preserved the original effect.",
+  "operation": {
+    "operation_id": "e403727e-6bc5-4377-81f6-447224bee44f",
+    "customer_id": "customer-500",
+    "currency": "INR",
+    "amount_minor": 50000
+  },
+  "baseline": {
+    "operation_id": "e403727e-6bc5-4377-81f6-447224bee44f",
+    "customer_id": "customer-500",
+    "currency": "INR",
+    "amount_minor": 50000,
+    "effect_id": 34,
+    "attempt_id": "42c3fc00-f3b8-465d-ab89-7fbab97e1c29"
+  },
+  "final_effects": [
+    {
+      "operation_id": "e403727e-6bc5-4377-81f6-447224bee44f",
+      "customer_id": "customer-500",
+      "currency": "INR",
+      "amount_minor": 50000,
+      "effect_id": 34,
+      "attempt_id": "42c3fc00-f3b8-465d-ab89-7fbab97e1c29"
+    }
+  ],
+  "replay_attempts": [
+    {
+      "attempt_id": "9dae8e62-9647-499a-af57-fcc7b9c4fa46",
+      "message_id": "aba33b71-1028-4b76-b2c1-8535626585bd",
+      "operation_id": "e403727e-6bc5-4377-81f6-447224bee44f",
+      "worker_pid": 10,
+      "phase": "replacement",
+      "receive_count": 1,
+      "received_at": "2026-12-06T19:20:08.781238Z",
+      "queue_sent_at": "2026-12-06T19:20:07.596616Z",
+      "queue_first_received_at": "2026-12-06T19:20:08.778896Z",
+      "receive_request_id": null,
+      "disposition": "duplicate",
+      "acknowledged_at": "2026-12-06T19:20:08.788914Z",
+      "delete_request_id": null
+    }
+  ],
+  "observation_completed": true,
+  "disposable_state_removed": true,
+  "reproduction_command": "cascadeguard replay-preflight 4c1c6f52-e132-4a85-a38c-f8c8ac8a3f33 --worker protected"
+}

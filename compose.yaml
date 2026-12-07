@@ -1,0 +1,46 @@
+name: cascadeguard
+services:
+  db:
+    build:
+      context: .
+      target: db
+    environment:
+      POSTGRES_DB: cascadeguard
+      POSTGRES_USER: cascadeguard
+      POSTGRES_PASSWORD: ${CASCADEGUARD_DB_PASSWORD:-cascadeguard-local-dev}
+      CG_READER_PASSWORD: ${CASCADEGUARD_READER_PASSWORD:-cascadeguard-reader-dev}
+    ports:
+      - "127.0.0.1:${CASCADEGUARD_POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U cascadeguard -d cascadeguard"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+  app:
+    build:
+      context: .
+    init: true
+    working_dir: /app
+    environment:
+      CASCADEGUARD_DSN: ${CASCADEGUARD_CONTAINER_DSN:-postgresql://cascadeguard:cascadeguard-local-dev@db:5432/cascadeguard}
+      CASCADEGUARD_READER_DSN: ${CASCADEGUARD_CONTAINER_READER_DSN:-postgresql://cg_reader:cascadeguard-reader-dev@db:5432/cascadeguard}
+      AWS_REGION:
+      AWS_PROFILE:
+      CASCADEGUARD_QUEUE_URL:
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./reports:/app/reports
+    command: ["cascadeguard", "doctor"]
+  api:
+    extends:
+      service: app
+    profiles: ["api"]
+    ports:
+      - "127.0.0.1:${CASCADEGUARD_API_PORT:-8000}:8000"
+    command: ["uvicorn", "cascadeguard.api:app", "--host", "0.0.0.0", "--port", "8000"]
+volumes:
+  postgres-data:

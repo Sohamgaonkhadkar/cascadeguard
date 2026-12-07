@@ -1,0 +1,16 @@
+{
+  "run_id": "4c1c6f52-e132-4a85-a38c-f8c8ac8a3f33",
+  "status": "PASS",
+  "reason_code": "expected_effect",
+  "reason": "The verified crash and redelivery left one matching ledger row.",
+  "expected": {
+    "operation_id": "e403727e-6bc5-4377-81f6-447224bee44f",
+    "customer_id": "customer-500",
+    "currency": "INR",
+    "amount_minor": 50000
+  },
+  "observed_amounts_minor": {
+    "INR": 50000
+  },
+  "effect_count": 1
+}

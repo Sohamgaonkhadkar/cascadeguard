@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "summary": {
+    "run_id": "5cf4d393-8d1e-467d-9cc7-019027f7af4a",
+    "scenario": "no-checkpoint",
+    "queue_backend": "local",
+    "status": "INCONCLUSIVE",
+    "started_at": "2026-12-06T18:40:40.872316Z",
+    "finished_at": "2026-12-06T18:40:43.908067Z",
+    "attempt_count": 1,
+    "effect_count": 1,
+    "recovery_ms": null
+  },
+  "queue_message_id": "0bbeeea9-f65e-41ea-9404-5ffafcbe1b15",
+  "visibility_timeout_seconds": 4,
+  "observation_seconds": 2,
+  "fault": {
+    "checkpoint_received": false,
+    "first_transaction_verified": false,
+    "worker_exit_confirmed": false,
+    "first_worker_exit_code": -15,
+    "redelivery_confirmed": false,
+    "replacement_acknowledged": false,
+    "observation_completed": false,
+    "issue": "checkpoint_timeout"
+  },
+  "verdict": {
+    "run_id": "5cf4d393-8d1e-467d-9cc7-019027f7af4a",
+    "status": "INCONCLUSIVE",
+    "reason_code": "checkpoint_timeout",
+    "reason": "The worker did not signal its post-commit checkpoint before the deadline.",
+    "expected": {
+      "operation_id": "0dadaac3-2bcb-4e3a-92c5-a93249a5f99e",
+      "customer_id": "customer-500",
+      "currency": "INR",
+      "amount_minor": 50000
+    },
+    "observed_amounts_minor": {
+      "INR": 50000
+    },
+    "effect_count": 1
+  },
+  "attempts": [
+    {
+      "attempt_id": "1ddb2480-7fa2-43be-ba4c-1d469fe512ad",
+      "message_id": "0bbeeea9-f65e-41ea-9404-5ffafcbe1b15",
+      "operation_id": "0dadaac3-2bcb-4e3a-92c5-a93249a5f99e",
+      "worker_pid": 9,
+      "phase": "first",
+      "receive_count": 1,
+      "received_at": "2026-12-06T18:40:41.940377Z",
+      "queue_sent_at": "2026-12-06T18:40:40.876911Z",
+      "queue_first_received_at": "2026-12-06T18:40:41.938110Z",
+      "receive_request_id": null,
+      "disposition": "inserted",
+      "acknowledged_at": null,
+      "delete_request_id": null
+    }
+  ],
+  "effects": [
+    {
+      "operation_id": "0dadaac3-2bcb-4e3a-92c5-a93249a5f99e",
+      "customer_id": "customer-500",
+      "currency": "INR",
+      "amount_minor": 50000,
+      "effect_id": 16,
+      "attempt_id": "1ddb2480-7fa2-43be-ba4c-1d469fe512ad"
+    }
+  ],
+  "events": [
+    {
+      "event_id": 87,
+      "run_id": "5cf4d393-8d1e-467d-9cc7-019027f7af4a",
+      "at": "2026-12-06T18:40:40.874239Z",
+      "kind": "run_started",
+      "source": "supervisor",
+      "attempt_id": null,
+      "details": {
+        "worker_mode": "protected"
+      }
+    },
+    {
+      "event_id": 88,
+      "run_id": "5cf4d393-8d1e-467d-9cc7-019027f7af4a",
+      "at": "2026-12-06T18:40:40.877983Z",
+      "kind": "message_sent",
+      "source": "local_queue",
+      "attempt_id": null,
+      "details": {
+        "message_id": "0bbeeea9-f65e-41ea-9404-5ffafcbe1b15",
+        "request_id": null
+      }
+    },
+    {
+      "event_id": 89,
+      "run_id": "5cf4d393-8d1e-467d-9cc7-019027f7af4a",
+      "at": "2026-12-06T18:40:41.941730Z",
+      "kind": "message_received",
+      "source": "local_queue",
+      "attempt_id": "1ddb2480-7fa2-43be-ba4c-1d469fe512ad",
+      "details": {
+        "phase": "first",
+        "message_id": "0bbeeea9-f65e-41ea-9404-5ffafcbe1b15",
+        "receive_count": 1
+      }
+    },
+    {
+      "event_id": 90,
+      "run_id": "5cf4d393-8d1e-467d-9cc7-019027f7af4a",
+      "at": "2026-12-06T18:40:41.949444Z",
+      "kind": "transaction_outcome",
+      "source": "postgres",
+      "attempt_id": "1ddb2480-7fa2-43be-ba4c-1d469fe512ad",
+      "details": {
+        "disposition": "inserted"
+      }
+    },
+    {
+      "event_id": 91,
+      "run_id": "5cf4d393-8d1e-467d-9cc7-019027f7af4a",
+      "at": "2026-12-06T18:40:43.885821Z",
+      "kind": "first_worker_exit",
+      "source": "supervisor",
+      "attempt_id": null,
+      "details": {
+        "exit_code": -15,
+        "forced_exit": true,
+        "injected_fault_confirmed": false
+      }
+    }
+  ],
+  "reproduction_command": "cascadeguard run no-checkpoint --backend local --checkpoint-timeout 3 --recovery-timeout 60 --observation-seconds 2"
+}

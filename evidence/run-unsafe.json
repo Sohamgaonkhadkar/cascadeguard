@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0",
+  "summary": {
+    "run_id": "14dc9a0c-399e-4bbc-ab82-5cffbcade1a5",
+    "scenario": "unsafe",
+    "queue_backend": "local",
+    "status": "FAIL",
+    "started_at": "2026-12-06T18:40:11.218130Z",
+    "finished_at": "2026-12-06T18:40:18.360839Z",
+    "attempt_count": 2,
+    "effect_count": 2,
+    "recovery_ms": 4043
+  },
+  "queue_message_id": "89142f10-6de3-4ec9-923e-a16458b8b3a7",
+  "visibility_timeout_seconds": 4,
+  "observation_seconds": 2,
+  "fault": {
+    "checkpoint_received": true,
+    "first_transaction_verified": true,
+    "worker_exit_confirmed": true,
+    "first_worker_exit_code": -15,
+    "redelivery_confirmed": true,
+    "replacement_acknowledged": true,
+    "observation_completed": true,
+    "issue": null
+  },
+  "verdict": {
+    "run_id": "14dc9a0c-399e-4bbc-ab82-5cffbcade1a5",
+    "status": "FAIL",
+    "reason_code": "duplicate_effect",
+    "reason": "More than one durable ledger row matched the operation.",
+    "expected": {
+      "operation_id": "95928954-23b6-45e5-bbc6-b61c499e1cbc",
+      "customer_id": "customer-500",
+      "currency": "INR",
+      "amount_minor": 50000
+    },
+    "observed_amounts_minor": {
+      "INR": 100000
+    },
+    "effect_count": 2
+  },
+  "attempts": [
+    {
+      "attempt_id": "1cf79bbb-e306-40b2-91ca-0692c1db15b2",
+      "message_id": "89142f10-6de3-4ec9-923e-a16458b8b3a7",
+      "operation_id": "95928954-23b6-45e5-bbc6-b61c499e1cbc",
+      "worker_pid": 9,
+      "phase": "first",
+      "receive_count": 1,
+      "received_at": "2026-12-06T18:40:12.228378Z",
+      "queue_sent_at": "2026-12-06T18:40:11.222973Z",
+      "queue_first_received_at": "2026-12-06T18:40:12.226306Z",
+      "receive_request_id": null,
+      "disposition": "inserted",
+      "acknowledged_at": null,
+      "delete_request_id": null
+    },
+    {
+      "attempt_id": "fff1dfcf-4cb1-4010-b82f-3897e712ba17",
+      "message_id": "89142f10-6de3-4ec9-923e-a16458b8b3a7",
+      "operation_id": "95928954-23b6-45e5-bbc6-b61c499e1cbc",
+      "worker_pid": 10,
+      "phase": "replacement",
+      "receive_count": 2,
+      "received_at": "2026-12-06T18:40:16.274083Z",
+      "queue_sent_at": "2026-12-06T18:40:11.222973Z",
+      "queue_first_received_at": "2026-12-06T18:40:12.226306Z",
+      "receive_request_id": null,
+      "disposition": "inserted",
+      "acknowledged_at": "2026-12-06T18:40:16.281918Z",
+      "delete_request_id": null
+    }
+  ],
+  "effects": [
+    {
+      "operation_id": "95928954-23b6-45e5-bbc6-b61c499e1cbc",
+      "customer_id": "customer-500",
+      "currency": "INR",
+      "amount_minor": 50000,
+      "effect_id": 12,
+      "attempt_id": "1cf79bbb-e306-40b2-91ca-0692c1db15b2"
+    },
+    {
+      "operation_id": "95928954-23b6-45e5-bbc6-b61c499e1cbc",
+      "customer_id": "customer-500",
+      "currency": "INR",
+      "amount_minor": 50000,
+      "effect_id": 13,
+      "attempt_id": "fff1dfcf-4cb1-4010-b82f-3897e712ba17"
+    }
+  ],
+  "events": [
+    {
+      "event_id": 63,
+      "run_id": "14dc9a0c-399e-4bbc-ab82-5cffbcade1a5",
+      "at": "2026-12-06T18:40:11.220657Z",
+      "kind": "run_started",
+      "source": "supervisor",
+      "attempt_id": null,
+      "details": {
+        "worker_mode": "unsafe"
+      }
+    },
+    {
+      "event_id": 64,
+      "run_id": "14dc9a0c-399e-4bbc-ab82-5cffbcade1a5",
+      "at": "2026-12-06T18:40:11.224202Z",
+      "kind": "message_sent",
+      "source": "local_queue",
+      "attempt_id": null,
+      "details": {
+        "message_id": "89142f10-6de3-4ec9-923e-a16458b8b3a7",
+        "request_id": null
+      }
+    },
+    {
+      "event_id": 65,
+      "run_id": "14dc9a0c-399e-4bbc-ab82-5cffbcade1a5",
+      "at": "2026-12-06T18:40:12.229142Z",
+      "kind": "message_received",
+      "source": "local_queue",
+      "attempt_id": "1cf79bbb-e306-40b2-91ca-0692c1db15b2",
+      "details": {
+        "phase": "first",
+        "message_id": "89142f10-6de3-4ec9-923e-a16458b8b3a7",
+        "receive_count": 1
+      }
+    },
+    {
+      "event_id": 66,
+      "run_id": "14dc9a0c-399e-4bbc-ab82-5cffbcade1a5",
+      "at": "2026-12-06T18:40:12.231951Z",
+      "kind": "transaction_outcome",
+      "source": "postgres",
+      "attempt_id": "1cf79bbb-e306-40b2-91ca-0692c1db15b2",
+      "details": {
+        "disposition": "inserted"
+      }
+    },
+    {
+      "event_id": 67,
+      "run_id": "14dc9a0c-399e-4bbc-ab82-5cffbcade1a5",
+      "at": "2026-12-06T18:40:12.234175Z",
+      "kind": "checkpoint_received",
+      "source": "supervisor",
+      "attempt_id": "1cf79bbb-e306-40b2-91ca-0692c1db15b2",
+      "details": {
+        "worker_pid": 9
+      }
+    },
+    {
+      "event_id": 68,
+      "run_id": "14dc9a0c-399e-4bbc-ab82-5cffbcade1a5",
+      "at": "2026-12-06T18:40:12.238712Z",
+      "kind": "first_worker_exit",
+      "source": "supervisor",
+      "attempt_id": "1cf79bbb-e306-40b2-91ca-0692c1db15b2",
+      "details": {
+        "exit_code": -15,
+        "forced_exit": true,
+        "injected_fault_confirmed": true
+      }
+    },
+    {
+      "event_id": 69,
+      "run_id": "14dc9a0c-399e-4bbc-ab82-5cffbcade1a5",
+      "at": "2026-12-06T18:40:12.249911Z",
+      "kind": "first_transaction_checked",
+      "source": "postgres",
+      "attempt_id": "1cf79bbb-e306-40b2-91ca-0692c1db15b2",
+      "details": {
+        "verified": true,
+        "effect_count": 1
+      }
+    },
+    {
+      "event_id": 70,
+      "run_id": "14dc9a0c-399e-4bbc-ab82-5cffbcade1a5",
+      "at": "2026-12-06T18:40:16.276176Z",
+      "kind": "message_received",
+      "source": "local_queue",
+      "attempt_id": "fff1dfcf-4cb1-4010-b82f-3897e712ba17",
+      "details": {
+        "phase": "replacement",
+        "message_id": "89142f10-6de3-4ec9-923e-a16458b8b3a7",
+        "receive_count": 2
+      }
+    },
+    {
+      "event_id": 71,
+      "run_id": "14dc9a0c-399e-4bbc-ab82-5cffbcade1a5",
+      "at": "2026-12-06T18:40:16.279251Z",
+      "kind": "transaction_outcome",
+      "source": "postgres",
+      "attempt_id": "fff1dfcf-4cb1-4010-b82f-3897e712ba17",
+      "details": {
+        "disposition": "inserted"
+      }
+    },
+    {
+      "event_id": 72,
+      "run_id": "14dc9a0c-399e-4bbc-ab82-5cffbcade1a5",
+      "at": "2026-12-06T18:40:16.282159Z",
+      "kind": "delete_acknowledged",
+      "source": "local_queue",
+      "attempt_id": "fff1dfcf-4cb1-4010-b82f-3897e712ba17",
+      "details": {
+        "request_id": null,
+        "recovery_ms": 4043
+      }
+    },
+    {
+      "event_id": 73,
+      "run_id": "14dc9a0c-399e-4bbc-ab82-5cffbcade1a5",
+      "at": "2026-12-06T18:40:18.284288Z",
+      "kind": "observation_completed",
+      "source": "worker",
+      "attempt_id": null,
+      "details": {
+        "observation_seconds": 2
+      }
+    },
+    {
+      "event_id": 74,
+      "run_id": "14dc9a0c-399e-4bbc-ab82-5cffbcade1a5",
+      "at": "2026-12-06T18:40:18.341384Z",
+      "kind": "replacement_exit",
+      "source": "supervisor",
+      "attempt_id": null,
+      "details": {
+        "exit_code": 0,
+        "timed_out": false
+      }
+    }
+  ],
+  "reproduction_command": "cascadeguard run unsafe --backend local --checkpoint-timeout 12 --recovery-timeout 60 --observation-seconds 2"
+}

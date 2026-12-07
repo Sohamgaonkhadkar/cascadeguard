@@ -1,0 +1,48 @@
+{
+  "runs": [
+    {
+      "run_id": "0d88e873-00e9-433b-9ce0-b8f774a2f850",
+      "scenario": "drop",
+      "queue_backend": "local",
+      "status": "FAIL",
+      "started_at": "2026-12-06T18:40:51.293731Z",
+      "finished_at": "2026-12-06T18:40:58.572220Z",
+      "attempt_count": 2,
+      "effect_count": 0,
+      "recovery_ms": 4042
+    },
+    {
+      "run_id": "5cf4d393-8d1e-467d-9cc7-019027f7af4a",
+      "scenario": "no-checkpoint",
+      "queue_backend": "local",
+      "status": "INCONCLUSIVE",
+      "started_at": "2026-12-06T18:40:40.872316Z",
+      "finished_at": "2026-12-06T18:40:43.908067Z",
+      "attempt_count": 1,
+      "effect_count": 1,
+      "recovery_ms": null
+    },
+    {
+      "run_id": "4c1c6f52-e132-4a85-a38c-f8c8ac8a3f33",
+      "scenario": "protected",
+      "queue_backend": "local",
+      "status": "PASS",
+      "started_at": "2026-12-06T18:40:25.484854Z",
+      "finished_at": "2026-12-06T18:40:32.710266Z",
+      "attempt_count": 2,
+      "effect_count": 1,
+      "recovery_ms": 4020
+    },
+    {
+      "run_id": "14dc9a0c-399e-4bbc-ab82-5cffbcade1a5",
+      "scenario": "unsafe",
+      "queue_backend": "local",
+      "status": "FAIL",
+      "started_at": "2026-12-06T18:40:11.218130Z",
+      "finished_at": "2026-12-06T18:40:18.360839Z",
+      "attempt_count": 2,
+      "effect_count": 2,
+      "recovery_ms": 4043
+    }
+  ]
+}

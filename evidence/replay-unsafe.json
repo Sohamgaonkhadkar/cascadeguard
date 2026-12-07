@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "evidence_kind": "local_replay",
+  "replay_id": "3de54906-dde8-454c-b4f7-176b8ce0a73e",
+  "source_run_id": "4c1c6f52-e132-4a85-a38c-f8c8ac8a3f33",
+  "source_effect_id": 14,
+  "worker": "unsafe",
+  "finished_at": "2026-12-06T19:20:18.959431Z",
+  "status": "FAIL",
+  "reason": "Replaying the operation changed the committed ledger.",
+  "operation": {
+    "operation_id": "e403727e-6bc5-4377-81f6-447224bee44f",
+    "customer_id": "customer-500",
+    "currency": "INR",
+    "amount_minor": 50000
+  },
+  "baseline": {
+    "operation_id": "e403727e-6bc5-4377-81f6-447224bee44f",
+    "customer_id": "customer-500",
+    "currency": "INR",
+    "amount_minor": 50000,
+    "effect_id": 39,
+    "attempt_id": "c6c3bea5-460c-4cb2-997f-a15b1f0ca830"
+  },
+  "final_effects": [
+    {
+      "operation_id": "e403727e-6bc5-4377-81f6-447224bee44f",
+      "customer_id": "customer-500",
+      "currency": "INR",
+      "amount_minor": 50000,
+      "effect_id": 39,
+      "attempt_id": "c6c3bea5-460c-4cb2-997f-a15b1f0ca830"
+    },
+    {
+      "operation_id": "e403727e-6bc5-4377-81f6-447224bee44f",
+      "customer_id": "customer-500",
+      "currency": "INR",
+      "amount_minor": 50000,
+      "effect_id": 40,
+      "attempt_id": "93a7523e-fc96-4f44-b132-f27bd4a733eb"
+    }
+  ],
+  "replay_attempts": [
+    {
+      "attempt_id": "93a7523e-fc96-4f44-b132-f27bd4a733eb",
+      "message_id": "02817bb4-bcb0-45e7-b3ad-e7ce9c0a7ba7",
+      "operation_id": "e403727e-6bc5-4377-81f6-447224bee44f",
+      "worker_pid": 9,
+      "phase": "replacement",
+      "receive_count": 1,
+      "received_at": "2026-12-06T19:20:17.861225Z",
+      "queue_sent_at": "2026-12-06T19:20:16.900222Z",
+      "queue_first_received_at": "2026-12-06T19:20:17.858943Z",
+      "receive_request_id": null,
+      "disposition": "inserted",
+      "acknowledged_at": "2026-12-06T19:20:17.869455Z",
+      "delete_request_id": null
+    }
+  ],
+  "observation_completed": true,
+  "disposable_state_removed": true,
+  "reproduction_command": "cascadeguard replay-preflight 4c1c6f52-e132-4a85-a38c-f8c8ac8a3f33 --worker unsafe"
+}
